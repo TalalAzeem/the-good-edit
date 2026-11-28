@@ -1,0 +1,10 @@
+# Python bytecode and local virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local environment and test/tool caches
+.env
+.pytest_cache/
+.mypy_cache/

@@ -1,0 +1,2 @@
+# Flask serves the storefront template and product API.
+Flask>=3.0,<4.0

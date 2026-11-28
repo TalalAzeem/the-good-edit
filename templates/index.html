@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7FEF9">
+  <meta name="description" content="Thoughtful everyday objects, picked with care. Explore the newest finds at The Good Edit.">
+  <title>The Good Edit — thoughtful things, well found</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <!-- Keyboard users can bypass navigation and jump directly to the main content. -->
+  <a class="skip-link" href="#main">Skip to products</a>
+  <header class="site-header">
+    <div class="top-note"><span>Thoughtful finds. A little joy in every day.</span><span class="top-note-right">Complimentary shipping over $75</span></div>
+    <nav class="main-nav shell" aria-label="Main navigation">
+      <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="hamburger"><i></i><i></i><i></i></span>
+      </button>
+      <a class="wordmark" href="/" aria-label="The Good Edit home">the good<span>edit</span><b>.</b></a>
+      <div class="desktop-links" id="desktop-links" aria-label="Shop categories"></div>
+      <div class="nav-actions">
+        <button class="icon-button search-toggle" id="search-toggle" aria-label="Focus product search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.3 4.3"></path></svg>
+        </button>
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch color theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.3 8.3 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg>
+        </button>
+        <button class="icon-button cart-toggle" id="cart-toggle" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1.1 12H4.4l1.1-12Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+          <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu" hidden></div>
+  </header>
+
+  <!-- The landing content and product catalog are kept in one scrollable storefront. -->
+  <main id="main">
+    <!-- Introductory banner links shoppers directly to the product collection. -->
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A CURATED LITTLE CORNER</p>
+        <h1 id="hero-title">Good things,<br><em>well found.</em></h1>
+        <p class="hero-description">Everyday essentials and lovely little extras, chosen to make the ordinary feel a bit more special.</p>
+        <a class="button button-dark hero-cta" href="#shop">Explore the edit <span aria-hidden="true">↗</span></a>
+        <div class="hero-proof"><span class="proof-stars" aria-hidden="true">★★★★★</span><span>Loved by 2,000+ happy customers</span></div>
+      </div>
+      <div class="hero-art" role="img" aria-label="A warm, sunlit still life of considered everyday objects">
+        <div class="hero-image"></div>
+        <div class="hero-sticker"><span>the<br>little<br>things</span><b>✳</b></div>
+        <div class="hero-caption">A softer kind of shopping <span>— since 2024</span></div>
+      </div>
+    </section>
+
+    <!-- Category tiles are populated from the API or local catalog by app.js. -->
+    <section class="categories-section shell" aria-labelledby="categories-title">
+      <div class="section-heading compact-heading">
+        <div><p class="eyebrow">FIND YOUR THING</p><h2 id="categories-title">A little bit of everything</h2></div>
+        <a href="#shop" class="text-link">Browse all <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="featured-categories" id="featured-categories"></div>
+    </section>
+
+    <!-- Search, category filters, sorting, and product cards share this section. -->
+    <section class="shop-section shell" id="shop" aria-labelledby="shop-title">
+      <div class="section-heading shop-heading">
+        <div><p class="eyebrow">THE GOOD STUFF</p><h2 id="shop-title">The good edit<span class="heading-dot">.</span></h2></div>
+        <p class="shop-intro">Useful, beautiful, and made to be kept.</p>
+      </div>
+      <div class="toolbar">
+        <div class="filter-scroll" id="filter-bar" role="group" aria-label="Filter products by category"></div>
+        <div class="toolbar-tools">
+          <label class="search-box" id="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.3 4.3"></path></svg>
+            <span class="visually-hidden">Search products</span>
+            <input id="search-input" type="search" maxlength="200" placeholder="Find something..." autocomplete="off">
+            <button type="button" class="clear-search" id="clear-search" aria-label="Clear search" hidden>×</button>
+          </label>
+          <label class="sort-control"><span class="visually-hidden">Sort products</span><select id="sort-select" aria-label="Sort products"><option value="featured">Sort: Featured</option><option value="price-asc">Price: Low to high</option><option value="price-desc">Price: High to low</option><option value="rating">Top rated</option><option value="name">Name: A to Z</option></select></label>
+        </div>
+      </div>
+      <div class="results-meta"><p id="results-count" aria-live="polite">Loading our edit…</p><button id="reset-filters" class="text-button" hidden>Clear filters</button></div>
+      <div class="product-grid" id="product-grid" aria-live="polite" aria-busy="true"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span class="empty-sparkle" aria-hidden="true">✳</span><h3>No products found</h3>
+        <p>Nothing in the shop quite matches that search. Try another word or browse the full edit.</p>
+        <button type="button" class="button button-dark" id="empty-reset">Clear search &amp; filters</button>
+      </div>
+    </section>
+
+    <!-- Contact-based sign-up call to action; no external form service is required. -->
+    <section class="newsletter shell" aria-labelledby="newsletter-title">
+      <div class="newsletter-mark" aria-hidden="true">✳</div>
+      <div><p class="eyebrow">A NOTE FROM US</p><h2 id="newsletter-title">Good finds, in your inbox.</h2><p>New arrivals, thoughtful tips, and the occasional little treat. No noise.</p></div>
+      <a class="button button-light" href="mailto:hello@thegoodedit.example?subject=Keep%20me%20in%20the%20loop">Keep me in the loop <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <!-- Store information and support links. -->
+  <footer class="site-footer">
+    <div class="shell footer-main">
+      <div class="footer-brand"><a class="wordmark footer-wordmark" href="/">the good<span>edit</span><b>.</b></a><p>A little more lovely in the everyday.</p></div>
+      <div class="footer-column"><h3>Explore</h3><a href="#shop">Shop all</a><a href="#categories-title">Categories</a><a href="mailto:hello@thegoodedit.example">Our story</a></div>
+      <div class="footer-column"><h3>Here to help</h3><a href="mailto:hello@thegoodedit.example">Contact us</a><a href="mailto:hello@thegoodedit.example?subject=Shipping%20question">Shipping &amp; returns</a><a href="mailto:hello@thegoodedit.example?subject=Frequently%20asked%20questions">FAQs</a></div>
+      <div class="footer-note"><span class="footer-flower" aria-hidden="true">✳</span><p>Made for everyday<br>moments worth noticing.</p></div>
+    </div>
+    <div class="shell footer-bottom"><span>© <span id="current-year"></span> The Good Edit. Made with care.</span><span>Thoughtful things, a little less ordinary.</span></div>
+  </footer>
+
+  <!-- Shared overlay sits behind the cart drawer and product detail dialog. -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true" inert>
+    <div class="drawer-header"><div><p class="eyebrow">YOUR GOOD FINDS</p><h2>Your bag <span id="drawer-count">(0)</span></h2></div><button class="close-button" data-close-drawer aria-label="Close shopping bag">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-empty" id="cart-empty"><span aria-hidden="true">✳</span><h3>Your bag is taking a breather</h3><p>Let's find a little something to bring home.</p><button class="button button-dark" id="continue-shopping">Explore the edit</button></div>
+    <div class="cart-footer" id="cart-footer"><div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div><p>Shipping and any applicable taxes are calculated at checkout.</p><button class="button button-dark checkout-button" id="checkout-button">Continue to checkout <span aria-hidden="true">→</span></button></div>
+  </aside>
+
+  <section class="product-modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" inert>
+    <button class="modal-close close-button" id="modal-close" aria-label="Close product details">×</button>
+    <div class="modal-content" id="modal-content"></div>
+  </section>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top" title="Back to top">↑</button>
+  <!-- Defer initialization until the page markup is available. -->
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
