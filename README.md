@@ -67,6 +67,14 @@ python app.py
 
 Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser. The Flask development server is intended for local development; use a production WSGI server when deploying.
 
+## Public website on GitHub Pages
+
+The static storefront is published at [https://talalazeem.github.io/the-good-edit/](https://talalazeem.github.io/the-good-edit/). A GitHub Actions workflow builds it from the Flask template whenever changes are pushed to `main`.
+
+GitHub Pages does not run Flask. The hosted storefront uses the bundled JavaScript catalog, so browsing, filtering, product details, cart, wishlist, and theme controls work; the REST API endpoints are available when running the Flask app locally.
+
+For the first deployment, open the repository's **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Subsequent pushes to `main` deploy automatically.
+
 ## REST API
 
 | Method | Endpoint | Description |

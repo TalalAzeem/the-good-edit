@@ -8,3 +8,6 @@ venv/
 .env
 .pytest_cache/
 .mypy_cache/
+
+# Generated static website used by the GitHub Pages workflow
+/site/

@@ -27,6 +27,8 @@
     cartFooter: $("#cart-footer"), overlay: $("#overlay"), modal: $("#product-modal"),
     modalContent: $("#modal-content"), toastRegion: $("#toast-region"), scrollTop: $("#scroll-top")
   };
+  // Static builds opt into the bundled catalog because they have no Flask API.
+  const STATIC_CATALOG = document.documentElement.dataset.staticCatalog === "true";
   // UI state stays in memory; durable shopper preferences use localStorage.
   const state = {
     products: FALLBACK_PRODUCTS,
@@ -49,7 +51,7 @@
     lastModalFocus: null
   };
   const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-  const placeholder = "/static/images/product-placeholder.svg";
+  const placeholder = "static/images/product-placeholder.svg";
 
   // Storage may be disabled or full, so callers always receive a safe fallback.
   function readStorage(key, fallback) {
@@ -81,7 +83,7 @@
   // Only allow HTTPS product images or known local assets in rendered markup.
   function safeImage(url) {
     const value = String(url || "");
-    return /^(https:\/\/|\/static\/images\/)/i.test(value) ? value : placeholder;
+    return /^(https:\/\/|\.?\/?static\/images\/)/i.test(value) ? value : placeholder;
   }
 
   function imageMarkup(product, altClass = "") {
@@ -109,6 +111,7 @@
   }
 
   async function loadCategories() {
+    if (STATIC_CATALOG) return getCategories();
     try {
       const categories = await fetchJson("/api/categories");
       if (Array.isArray(categories) && categories.every(item => item && typeof item.name === "string" && Number.isFinite(Number(item.count)))) {
@@ -123,6 +126,12 @@
   async function loadProducts() {
     // Ignore stale completions if a newer catalog request has already started.
     showSkeletons();
+    if (STATIC_CATALOG) {
+      state.products = FALLBACK_PRODUCTS;
+      renderCategories();
+      renderProducts();
+      return;
+    }
     const requestId = ++state.requestNumber;
     try {
       const products = normalizeProducts(await fetchJson("/api/products"));
@@ -385,11 +394,13 @@
 
   async function renderProductDetails(initialProduct) {
     let product = initialProduct;
-    try {
-      const remote = await fetchJson(`/api/products/${encodeURIComponent(initialProduct.id)}`);
-      if (remote && remote.id === initialProduct.id) product = remote;
-    } catch (error) {
-      console.warn("Could not load product details from the API; using the local product.", error);
+    if (!STATIC_CATALOG) {
+      try {
+        const remote = await fetchJson(`/api/products/${encodeURIComponent(initialProduct.id)}`);
+        if (remote && remote.id === initialProduct.id) product = remote;
+      } catch (error) {
+        console.warn("Could not load product details from the API; using the local product.", error);
+      }
     }
     const related = state.products.filter(item => item.category === product.category && item.id !== product.id).slice(0, 4);
     const outOfStock = product.stock <= 0;
