@@ -73,7 +73,7 @@ Once GitHub Pages is enabled and the first deployment succeeds, the static store
 
 GitHub Pages does not run Flask. The hosted storefront uses the bundled JavaScript catalog, so browsing, filtering, product details, cart, wishlist, and theme controls work; the REST API endpoints are available when running the Flask app locally.
 
-For the first deployment, open the repository's **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Pages is not enabled yet, so the first workflow run cannot deploy until this setting is changed. Subsequent pushes to `main` deploy automatically.
+For the first deployment, open the repository's **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. Pages is not enabled yet, so the first workflow run cannot deploy until this setting is changed. After enabling Pages, rerun the failed deployment from the **Actions** tab. Subsequent pushes to `main` deploy automatically.
 
 ## REST API
 
